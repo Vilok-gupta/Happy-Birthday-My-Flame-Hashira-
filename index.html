@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Set Your Heart Ablaze | For Shrimayee</title>
+    <!-- Dynamic SVG Favicon (Rengoku Flame Crest) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 6C65 18 76 16 82 12C82 23 92 26 102 25C96 36 103 46 113 50C102 57 104 69 111 77C99 79 95 90 98 100C87 96 78 103 77 114C69 105 57 106 51 115C48 104 37 101 27 106C30 95 22 86 11 86C20 78 19 66 10 59C21 54 22 42 15 33C26 33 32 23 30 12C40 18 52 15 60 6Z' fill='%23171012' stroke='%23f77f00' stroke-width='6'/%3E%3Ccircle cx='60' cy='60' r='26' fill='%23fcbf49'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel for heroic Hashira headers, Plus Jakarta Sans for clean mobile readability -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,12 +23,12 @@
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        obsidian: '#0d090a',
-                        charcoal: '#171012',
-                        ember: '#e63946',
-                        flame: '#f77f00',
-                        gold: '#fcbf49',
-                        cream: '#fff8f0',
+                        obsidian: 'var(--bg-primary)',
+                        charcoal: 'var(--bg-secondary)',
+                        ember: 'var(--accent-primary)',
+                        flame: 'var(--accent-secondary)',
+                        gold: 'var(--accent-highlight)',
+                        cream: 'var(--text-primary)',
                     },
                     animation: {
                         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -44,16 +46,87 @@
     </script>
 
     <style>
+        /* Theme Variables (Default: Flame Hashira - Rengoku) */
+        :root, [data-theme="flame"] {
+            --bg-primary: #0d090a;
+            --bg-secondary: #171012;
+            --card-bg-1: rgba(28, 18, 20, 0.88);
+            --card-bg-2: rgba(16, 11, 12, 0.94);
+            --accent-primary: #e63946;
+            --accent-secondary: #f77f00;
+            --accent-highlight: #fcbf49;
+            --text-primary: #fff8f0;
+            --border-subtle: rgba(247, 127, 0, 0.25);
+            --glow-shadow: rgba(230, 57, 70, 0.16);
+        }
+
+        /* Water Breathing (Giyu / Tanjiro) */
+        [data-theme="water"] {
+            --bg-primary: #060d14;
+            --bg-secondary: #0d1b2a;
+            --card-bg-1: rgba(15, 32, 50, 0.88);
+            --card-bg-2: rgba(8, 18, 30, 0.94);
+            --accent-primary: #0077b6;
+            --accent-secondary: #00b4d8;
+            --accent-highlight: #90e0ef;
+            --text-primary: #f0f9ff;
+            --border-subtle: rgba(0, 180, 216, 0.28);
+            --glow-shadow: rgba(0, 180, 216, 0.18);
+        }
+
+        /* Insect / Butterfly Hashira (Shinobu) */
+        [data-theme="insect"] {
+            --bg-primary: #0e0914;
+            --bg-secondary: #1a1126;
+            --card-bg-1: rgba(30, 20, 44, 0.88);
+            --card-bg-2: rgba(16, 10, 24, 0.94);
+            --accent-primary: #9d4edd;
+            --accent-secondary: #c77dff;
+            --accent-highlight: #f3c4fb;
+            --text-primary: #faf5ff;
+            --border-subtle: rgba(199, 125, 255, 0.28);
+            --glow-shadow: rgba(157, 78, 221, 0.18);
+        }
+
+        /* Love Hashira / Sakura Bloom (Mitsuri) */
+        [data-theme="love"] {
+            --bg-primary: #14080e;
+            --bg-secondary: #24101a;
+            --card-bg-1: rgba(42, 18, 30, 0.88);
+            --card-bg-2: rgba(22, 9, 16, 0.94);
+            --accent-primary: #ff4d6d;
+            --accent-secondary: #ff8fa3;
+            --accent-highlight: #a7c957;
+            --text-primary: #fff0f3;
+            --border-subtle: rgba(255, 143, 163, 0.28);
+            --glow-shadow: rgba(255, 77, 109, 0.18);
+        }
+
+        /* Mist Hashira (Muichiro) */
+        [data-theme="mist"] {
+            --bg-primary: #071112;
+            --bg-secondary: #0f2124;
+            --card-bg-1: rgba(18, 38, 42, 0.88);
+            --card-bg-2: rgba(9, 20, 22, 0.94);
+            --accent-primary: #2a9d8f;
+            --accent-secondary: #52b788;
+            --accent-highlight: #b7e4c7;
+            --text-primary: #f1faee;
+            --border-subtle: rgba(82, 183, 136, 0.28);
+            --glow-shadow: rgba(42, 157, 143, 0.18);
+        }
+
         /* Base aesthetic & smooth mobile scrolling */
         html, body {
-            background-color: #0d090a;
-            color: #fff8f0;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.45s ease, color 0.45s ease;
         }
 
-        /* Background canvas for floating embers */
+        /* Background canvas for floating particles */
         #ember-canvas {
             position: fixed;
             top: 0;
@@ -64,37 +137,36 @@
             z-index: 0;
         }
 
-        /* Glassmorphism Flame Cards */
+        /* Glassmorphism Cards */
         .flame-card {
-            background: linear-gradient(145deg, rgba(28, 18, 20, 0.88) 0%, rgba(16, 11, 12, 0.94) 100%);
+            background: linear-gradient(145deg, var(--card-bg-1) 0%, var(--card-bg-2) 100%);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(247, 127, 0, 0.22);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px -5px rgba(230, 57, 70, 0.12);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 22px -5px var(--glow-shadow);
+            transition: transform 0.25s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.45s ease;
         }
 
         .flame-card:hover {
-            border-color: rgba(252, 191, 73, 0.45);
+            border-color: var(--accent-highlight);
         }
 
-        /* Blazing Gradient Text */
+        /* Dynamic Gradient Text */
         .text-blaze {
-            background: linear-gradient(135deg, #fff8f0 10%, #fcbf49 50%, #f77f00 85%, #e63946 100%);
+            background: linear-gradient(135deg, var(--text-primary) 10%, var(--accent-highlight) 50%, var(--accent-secondary) 85%, var(--accent-primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         /* Button Press Tactile Feedback */
         .btn-blaze {
-            background: linear-gradient(135deg, #e63946 0%, #f77f00 60%, #fcbf49 100%);
-            box-shadow: 0 4px 20px rgba(247, 127, 0, 0.35);
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 60%, var(--accent-highlight) 100%);
+            box-shadow: 0 4px 20px var(--glow-shadow);
             transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .btn-blaze:active {
             transform: scale(0.95);
-            box-shadow: 0 2px 10px rgba(230, 57, 70, 0.5);
         }
 
         /* Floating UMAI popup animation */
@@ -119,8 +191,17 @@
             z-index: 60;
             font-family: 'Cinzel', serif;
             font-weight: 900;
-            text-shadow: 0 2px 12px rgba(230, 57, 70, 0.9), 0 0 4px #0d090a;
+            text-shadow: 0 2px 12px var(--accent-primary), 0 0 4px var(--bg-primary);
             animation: umaiFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Birthday Confetti / Sparkle Animation */
+        @keyframes birthdayPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .bday-card-anim {
+            animation: birthdayPulse 3s ease-in-out infinite;
         }
 
         /* Custom subtle scrollbar */
@@ -128,77 +209,129 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0d090a;
+            background: var(--bg-primary);
         }
         ::-webkit-scrollbar-thumb {
-            background: #3a2024;
+            background: var(--border-subtle);
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #f77f00;
+            background: var(--accent-secondary);
         }
     </style>
 </head>
 <body class="min-h-screen relative selection:bg-ember selection:text-cream pb-16">
 
-    <!-- Background Animated Embers Canvas -->
+    <!-- Background Animated Particles Canvas -->
     <canvas id="ember-canvas"></canvas>
 
     <!-- Top Utility Bar -->
-    <header class="relative z-20 max-w-xl mx-auto px-4 pt-4 flex items-center justify-between">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal/90 border border-flame/30 text-xs font-semibold tracking-wide text-gold shadow-md">
-            <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
-            <span>KEYCHAIN PORTAL ACTIVE</span>
+    <header class="relative z-20 max-w-xl mx-auto px-4 pt-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal/90 border border-flame/30 text-xs font-semibold tracking-wide text-gold shadow-md">
+                <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+                <span>KEYCHAIN PORTAL ACTIVE</span>
+            </div>
+
+            <!-- Sound Effects Toggle -->
+            <button id="sound-toggle" aria-label="Toggle Sound Effects" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal/90 border border-gold/25 text-xs font-semibold text-cream/90 hover:border-gold/60 transition active:scale-95">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-label">SFX On</span>
+            </button>
         </div>
 
-        <!-- Sound Effects Toggle -->
-        <button id="sound-toggle" aria-label="Toggle Sound Effects" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal/90 border border-gold/25 text-xs font-semibold text-cream/90 hover:border-gold/60 transition active:scale-95">
-            <span id="sound-icon">🔊</span>
-            <span id="sound-label">SFX On</span>
-        </button>
+        <!-- Multi-Theme Hashira Switcher Bar -->
+        <div class="flex items-center justify-between gap-1.5 p-1.5 rounded-2xl bg-charcoal/85 border border-flame/25 backdrop-blur-md overflow-x-auto">
+            <button data-set-theme="flame" class="theme-pill flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 bg-ember/25 border border-gold text-cream whitespace-nowrap">
+                <span>🔥</span><span>Flame</span>
+            </button>
+            <button data-set-theme="water" class="theme-pill flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 text-cream/70 hover:text-cream border border-transparent whitespace-nowrap">
+                <span>🌊</span><span>Water</span>
+            </button>
+            <button data-set-theme="insect" class="theme-pill flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 text-cream/70 hover:text-cream border border-transparent whitespace-nowrap">
+                <span>🦋</span><span>Insect</span>
+            </button>
+            <button data-set-theme="love" class="theme-pill flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 text-cream/70 hover:text-cream border border-transparent whitespace-nowrap">
+                <span>🌸</span><span>Sakura</span>
+            </button>
+            <button data-set-theme="mist" class="theme-pill flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95 text-cream/70 hover:text-cream border border-transparent whitespace-nowrap">
+                <span>☁️</span><span>Mist</span>
+            </button>
+        </div>
     </header>
 
     <!-- Main Container -->
-    <main class="relative z-10 max-w-xl mx-auto px-4 pt-6 space-y-6">
+    <main class="relative z-10 max-w-xl mx-auto px-4 pt-5 space-y-6">
 
-        <!-- HERO SECTION: Flame Crest + Personalized Welcome + Rank Progression -->
+        <!-- HERO SECTION: Custom Rengoku Logo + Personalized Welcome + Rank Progression -->
         <section class="flame-card rounded-3xl p-6 text-center relative overflow-hidden">
             <!-- Ambient top radial glow -->
             <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-b from-ember/25 via-flame/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
-            <!-- Interactive Rengoku Tsuba / Flame Crest SVG (Tap 5x for Easter Egg) -->
+            <!-- Interactive Rengoku Character Crest Logo (Tap 5x for Easter Egg) -->
             <div class="relative inline-block mb-3">
-                <button id="flame-crest-btn" title="Tap the Flame Guard..." class="group relative w-24 h-24 mx-auto flex items-center justify-center rounded-full focus:outline-none transition-transform duration-300 active:scale-90 animate-float">
+                <button id="flame-crest-btn" title="Tap the Rengoku Crest..." class="group relative w-28 h-28 mx-auto flex items-center justify-center rounded-full focus:outline-none transition-transform duration-300 active:scale-90 animate-float">
                     <!-- Outer glowing halo -->
-                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-ember via-flame to-gold opacity-30 blur-md group-hover:opacity-60 transition"></div>
-                    <!-- Custom Rengoku Flame Tsuba (Sword Guard) Inline SVG -->
-                    <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-[0_0_12px_rgba(247,127,0,0.65)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-ember via-flame to-gold opacity-35 blur-md group-hover:opacity-65 transition"></div>
+                    <!-- Custom Rengoku Emblem + Tsuba Guard SVG Logo -->
+                    <svg viewBox="0 0 140 140" class="w-28 h-28 drop-shadow-[0_0_14px_rgba(247,127,0,0.65)]" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="flameRim" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                            <linearGradient id="rengokuOuter" x1="15" y1="10" x2="125" y2="130" gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="#fcbf49"/>
                                 <stop offset="50%" stop-color="#f77f00"/>
                                 <stop offset="100%" stop-color="#e63946"/>
                             </linearGradient>
-                            <linearGradient id="innerGold" x1="30" y1="20" x2="90" y2="100" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#fff8f0"/>
+                            <linearGradient id="hairGold" x1="35" y1="20" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fff3b0"/>
                                 <stop offset="55%" stop-color="#fcbf49"/>
                                 <stop offset="100%" stop-color="#f77f00"/>
                             </linearGradient>
+                            <linearGradient id="flameTips" x1="70" y1="30" x2="70" y2="125" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f77f00"/>
+                                <stop offset="100%" stop-color="#d62828"/>
+                            </linearGradient>
                         </defs>
-                        <!-- Flame-shaped Tsuba outer silhouette -->
-                        <path d="M60 6C65 18 76 16 82 12C82 23 92 26 102 25C96 36 103 46 113 50C102 57 104 69 111 77C99 79 95 90 98 100C87 96 78 103 77 114C69 105 57 106 51 115C48 104 37 101 27 106C30 95 22 86 11 86C20 78 19 66 10 59C21 54 22 42 15 33C26 33 32 23 30 12C40 18 52 15 60 6Z" fill="#171012" stroke="url(#flameRim)" stroke-width="4.5" stroke-linejoin="round"/>
-                        <!-- Inner Flame Tongue Ring -->
-                        <circle cx="60" cy="60" r="31" stroke="url(#innerGold)" stroke-width="2.5" stroke-dasharray="6 3"/>
-                        <!-- Central Nichirin Blade Slot -->
-                        <path d="M55 41H65L67 79H53L55 41Z" fill="#0d090a" stroke="url(#flameRim)" stroke-width="2.5"/>
-                        <!-- Accent Sparks -->
-                        <circle cx="60" cy="22" r="2.5" fill="#fcbf49"/>
-                        <circle cx="60" cy="98" r="2.5" fill="#e63946"/>
-                        <circle cx="22" cy="60" r="2.5" fill="#f77f00"/>
-                        <circle cx="98" cy="60" r="2.5" fill="#fcbf49"/>
+
+                        <!-- Outer Flame Tsuba Ring -->
+                        <path d="M70 6C76 19 88 17 95 12C95 25 107 28 118 27C111 40 119 52 131 56C118 64 120 78 128 87C114 90 110 102 113 114C100 109 90 117 89 130C79 119 66 121 59 131C55 118 42 115 31 121C34 108 25 98 12 98C23 89 21 75 11 67C24 61 25 47 17 37C30 37 37 25 34 12C46 19 60 16 70 6Z" fill="#140d0f" stroke="url(#rengokuOuter)" stroke-width="4" stroke-linejoin="round"/>
+
+                        <!-- Inner Dark Emblem Medallion -->
+                        <circle cx="70" cy="70" r="42" fill="#0d090a" stroke="#fcbf49" stroke-width="2"/>
+
+                        <!-- Rengoku's Iconic Spiky Golden-Red Mane Silhouette -->
+                        <!-- Top & Side Hair Spikes -->
+                        <path d="M70 25L63 39L50 30L51 45L36 42L43 57L31 62L42 73L33 85L46 89L42 103L55 98L58 110L70 101L82 110L85 98L98 103L94 89L107 85L98 73L109 62L97 57L104 42L89 45L90 30L77 39L70 25Z" fill="url(#hairGold)" stroke="#e63946" stroke-width="1.5" stroke-linejoin="round"/>
+
+                        <!-- Red Flame Tips on Rengoku's Hair -->
+                        <path d="M42 103L46 89L33 85L43 96L42 103Z" fill="#e63946"/>
+                        <path d="M98 103L94 89L107 85L97 96L98 103Z" fill="#e63946"/>
+                        <path d="M58 110L55 98L64 103L58 110Z" fill="#e63946"/>
+                        <path d="M82 110L85 98L76 103L82 110Z" fill="#e63946"/>
+
+                        <!-- Face Inner Shield -->
+                        <path d="M51 56C51 47 89 47 89 56V75C89 88 79 96 70 98C61 96 51 88 51 75V56Z" fill="#171012"/>
+
+                        <!-- Iconic Rengoku Thick Forked Eyebrows -->
+                        <path d="M53 60L66 64L64 60L53 56Z" fill="#fcbf49" stroke="#e63946" stroke-width="0.8"/>
+                        <path d="M87 60L74 64L76 60L87 56Z" fill="#fcbf49" stroke="#e63946" stroke-width="0.8"/>
+
+                        <!-- Fierce Golden-Red Rengoku Eyes -->
+                        <ellipse cx="60" cy="69" rx="4.5" ry="4" fill="#fcbf49"/>
+                        <circle cx="60" cy="69" r="2" fill="#e63946"/>
+                        <circle cx="61" cy="68" r="0.9" fill="#ffffff"/>
+
+                        <ellipse cx="80" cy="69" rx="4.5" ry="4" fill="#fcbf49"/>
+                        <circle cx="80" cy="69" r="2" fill="#e63946"/>
+                        <circle cx="81" cy="68" r="0.9" fill="#ffffff"/>
+
+                        <!-- Confident Rengoku Grin -->
+                        <path d="M62 83Q70 89 78 83" stroke="#fcbf49" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- Haori Flame Collar Accent -->
+                        <path d="M54 96L70 105L86 96L82 108L70 112L58 108L54 96Z" fill="#fff8f0" stroke="#e63946" stroke-width="1.5"/>
                     </svg>
                 </button>
-                <span id="crest-hint" class="block text-[11px] text-cream/45 mt-1 tracking-wider uppercase">Tap crest to stoke the flame</span>
+                <span id="crest-hint" class="block text-[11px] text-cream/45 mt-1 tracking-wider uppercase">Tap Rengoku's crest to stoke the spirit</span>
             </div>
 
             <!-- Dedication Pill -->
@@ -209,33 +342,102 @@
             <h1 class="font-display text-3xl sm:text-4xl font-black tracking-wide text-blaze leading-tight">
                 SHRIMAYEE
             </h1>
-            <p class="text-cream/85 text-sm sm:text-base mt-2 max-w-md mx-auto leading-relaxed">
+            <p id="hero-subtitle" class="text-cream/85 text-sm sm:text-base mt-2 max-w-md mx-auto leading-relaxed">
                 Whenever you scan this keychain, remember: <span class="text-gold font-semibold">set your heart ablaze</span> and stand tall!
             </p>
 
-            <!-- Flame Visits & Demon Slayer Corps Rank Tracker -->
+            <!-- Corps Rank Tracker -->
             <div class="mt-5 pt-4 border-t border-flame/20">
                 <div class="flex items-center justify-between text-xs mb-1.5">
-                    <span class="text-cream/70 font-medium">Flame Spirit Rank: <strong id="rank-title" class="text-gold">Mizunoto</strong></span>
+                    <span class="text-cream/70 font-medium">Demon Slayer Rank: <strong id="rank-title" class="text-gold">Mizunoto</strong></span>
                     <span class="text-flame font-bold"><span id="visit-count">1</span> Keychain Scans</span>
                 </div>
-                <!-- Progress Bar to Next Rank -->
                 <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-flame/25 p-0.5">
                     <div id="rank-progress" class="h-full rounded-full bg-gradient-to-r from-ember via-flame to-gold transition-all duration-700" style="width: 20%;"></div>
                 </div>
                 <p id="rank-subtext" class="text-[11px] text-cream/55 mt-1.5 text-left">
-                    Keep scanning your keychain to ascend the ranks of the Flame Hashira!
+                    Keep scanning your keychain to ascend the ranks of the Hashira!
                 </p>
             </div>
         </section>
 
-        <!-- SECTION 2: DAILY "SET YOUR HEART ABLAZE" PEP TALK GENERATOR -->
+        <!-- SECTION 2: OUR FAVOURITE SONGS PLAYLIST (Interactive Audio & YouTube/Spotify Launcher) -->
+        <section class="flame-card rounded-3xl p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎧</span>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-gold tracking-wide">
+                        Our Favourite Playlist
+                    </h2>
+                </div>
+                <span id="now-playing-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-ember/20 border border-gold/30 text-gold">
+                    Ready to Vibe
+                </span>
+            </div>
+            <p class="text-xs text-cream/65 mb-4">
+                Songs that remind VIKLOL of our friendship & Rengoku energy—plus you can add your own tracks below!
+            </p>
+
+            <!-- Active Track Player Card -->
+            <div class="p-4 rounded-2xl bg-obsidian/85 border border-gold/30 mb-4">
+                <div class="flex items-center gap-3.5">
+                    <!-- Spinning Vinyl Icon -->
+                    <div id="vinyl-disc" class="w-14 h-14 rounded-full bg-gradient-to-tr from-ember via-charcoal to-gold p-1 flex items-center justify-center shrink-0 shadow-lg border border-gold/40">
+                        <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+                            <div class="w-4 h-4 rounded-full bg-gold"></div>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-flame" id="active-song-vibe">Flame Hashira Anthem</div>
+                        <h3 id="active-song-title" class="font-bold text-base text-cream truncate">Homura (炎) — LiSA</h3>
+                        <p id="active-song-artist" class="text-xs text-cream/65 truncate">Demon Slayer: Mugen Train • Rengoku's Theme</p>
+                    </div>
+                </div>
+
+                <p id="active-song-note" class="text-xs text-cream/85 italic mt-3 pt-2.5 border-t border-cream/10">
+                    "Every time this chorus hits, remember you carry an unbreakable fire inside you, Shrimayee."
+                </p>
+
+                <!-- Quick Launch Links (Spotify & YouTube Search) -->
+                <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+                    <a id="spotify-link" href="https://open.spotify.com/search/Homura%20LiSA" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#1DB954]/20 border border-[#1DB954]/50 hover:bg-[#1DB954]/30 text-[#1ed760] font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                        <span>▶</span>
+                        <span>Open in Spotify</span>
+                    </a>
+                    <a id="youtube-link" href="https://www.youtube.com/results?search_query=Homura+LiSA" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-ember/20 border border-ember/50 hover:bg-ember/30 text-cream font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                        <span>▶</span>
+                        <span>Play on YouTube</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Song Tracklist -->
+            <div id="playlist-tracks" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Add Our Song Form (Saved locally on Shrimayee's phone) -->
+            <form id="add-song-form" class="mt-4 pt-3.5 border-t border-flame/20 flex flex-col sm:flex-row gap-2">
+                <input
+                    id="song-title-input"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Add a favourite song (e.g., Night Changes - 1D)..."
+                    class="flex-1 bg-obsidian border border-flame/30 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-cream placeholder:text-cream/35 focus:outline-none focus:border-gold"
+                />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-flame text-obsidian font-bold text-xs sm:text-sm hover:bg-gold transition active:scale-95 shrink-0">
+                    + Add Song
+                </button>
+            </form>
+        </section>
+
+        <!-- SECTION 3: DAILY PEP TALK GENERATOR -->
         <section class="flame-card rounded-3xl p-6 relative overflow-hidden">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-xl">🔥</span>
+                    <span class="text-xl" id="directive-icon">🔥</span>
                     <h2 class="font-display text-lg sm:text-xl font-bold text-gold tracking-wide">
-                        Daily Flame Directive
+                        Daily Hashira Directive
                     </h2>
                 </div>
                 <span id="daily-date-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-obsidian/80 border border-gold/20 text-cream/70">
@@ -262,13 +464,13 @@
             </button>
         </section>
 
-        <!-- SECTION 3: MOOD SWITCHER ("What does your spirit need right now, Shrimayee?") -->
+        <!-- SECTION 4: MOOD SWITCHER -->
         <section id="mood-section" class="flame-card rounded-3xl p-6 transition-all duration-500">
             <h2 class="font-display text-lg sm:text-xl font-bold text-cream mb-1">
                 What does your spirit need right now?
             </h2>
             <p class="text-xs text-cream/65 mb-4">
-                Tap a mood below, Shrimayee — the flame adapts to you.
+                Tap a mood below, Shrimayee — the aura adapts to you.
             </p>
 
             <!-- 2x2 Responsive Mood Pill Grid -->
@@ -307,7 +509,7 @@
             </div>
         </section>
 
-        <!-- SECTION 4: INTERACTIVE "UMAI!" BENTO & REACTION BUTTON -->
+        <!-- SECTION 5: INTERACTIVE "UMAI!" BENTO & REACTION BUTTON -->
         <section class="flame-card rounded-3xl p-6 text-center relative overflow-hidden">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold mb-2">
                 <span>🍱</span>
@@ -323,17 +525,13 @@
             <!-- Big Tactile UMAI Bento Button -->
             <button id="umai-btn" class="group relative mx-auto w-36 h-36 rounded-full bg-gradient-to-b from-charcoal to-obsidian border-2 border-gold/50 shadow-[0_0_30px_rgba(247,127,0,0.3)] flex flex-col items-center justify-center transition-transform duration-150 active:scale-90 hover:border-gold cursor-pointer select-none">
                 <div class="absolute inset-1.5 rounded-full border border-ember/40 group-hover:scale-105 transition-transform"></div>
-                <!-- Custom Bento Box SVG -->
                 <svg viewBox="0 0 80 80" class="w-16 h-16 mb-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)]" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="12" y="24" width="56" height="38" rx="8" fill="#e63946" stroke="#fcbf49" stroke-width="3"/>
                     <rect x="17" y="29" width="46" height="28" rx="5" fill="#171012"/>
-                    <!-- Rice & Plum -->
                     <rect x="20" y="32" width="20" height="22" rx="3" fill="#fff8f0"/>
                     <circle cx="30" cy="43" r="3.5" fill="#e63946"/>
-                    <!-- Sweet Potato / Tamagoyaki -->
                     <rect x="43" y="32" width="17" height="10" rx="2.5" fill="#fcbf49"/>
                     <rect x="43" y="44" width="17" height="10" rx="2.5" fill="#f77f00"/>
-                    <!-- Steam lines -->
                     <path d="M28 18C28 14 31 13 31 9" stroke="#fcbf49" stroke-width="2.5" stroke-linecap="round"/>
                     <path d="M40 16C40 12 43 11 43 7" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
                     <path d="M52 18C52 14 55 13 55 9" stroke="#f77f00" stroke-width="2.5" stroke-linecap="round"/>
@@ -354,7 +552,7 @@
             </div>
         </section>
 
-        <!-- SECTION 5: "NOTES FROM VIKLOL" CAPSULE & SHRIMAYEE'S MEMORY LOG -->
+        <!-- SECTION 6: "NOTES FROM VIKLOL" CAPSULE & SHRIMAYEE'S MEMORY LOG -->
         <section class="flame-card rounded-3xl p-6 space-y-5">
             <div>
                 <div class="flex items-center justify-between mb-1">
@@ -392,7 +590,7 @@
             <div class="pt-4 border-t border-flame/20">
                 <h3 class="text-sm font-bold text-cream mb-1 flex items-center gap-1.5">
                     <span>✍️</span>
-                    <span>Shrimayee's Flame Log (Saved on Your Phone)</span>
+                    <span>Shrimayee's Memory Log (Saved on Your Phone)</span>
                 </h3>
                 <p class="text-xs text-cream/60 mb-3">
                     Jot down a quick win, mood, or memory whenever you scan your keychain:
@@ -423,10 +621,37 @@
                 "Set Your Heart Ablaze" — Kyojuro Rengoku
             </p>
             <p class="text-xs text-cream/50">
-                Handcrafted with friendship & flame spirit by <span class="text-cream/80 font-semibold">VIKLOL</span> for <span class="text-cream/80 font-semibold">Shrimayee</span>
+                Handcrafted with friendship & Hashira spirit by <span class="text-cream/80 font-semibold">VIKLOL</span> for <span class="text-cream/80 font-semibold">Shrimayee</span>
             </p>
         </footer>
     </main>
+
+    <!-- JANUARY 12TH EXCLUSIVE BIRTHDAY POPUP MODAL (ONLY APPEARS ON JAN 12) -->
+    <div id="birthday-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="flame-card bday-card-anim max-w-md w-full rounded-3xl p-6 sm:p-8 text-center border-2 border-gold relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-ember/25 via-flame/10 to-gold/20 pointer-events-none"></div>
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold text-obsidian text-[11px] font-black uppercase tracking-widest mb-3 shadow-md">
+                    <span>🎂</span>
+                    <span>JANUARY 12TH SPECIAL</span>
+                    <span>🎉</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-black text-blaze mb-2 leading-tight">
+                    HAPPY BIRTHDAY SHRIMAYEE!
+                </h2>
+                <p class="text-sm sm:text-base text-cream/95 leading-relaxed mb-4">
+                    Today is <strong class="text-gold">January 12th</strong> — the day a true legend was born! Even Kyojuro Rengoku himself would shout <span class="text-gold font-bold">"UMAI!"</span> to celebrate another year of your kindness, chaos, and brilliance!
+                </p>
+                <div class="p-4 rounded-2xl bg-obsidian/90 border border-gold/40 text-xs sm:text-sm text-cream/90 italic mb-5">
+                    "Wishing you the happiest birthday ever, Shrimayee! May this year bring you endless laughs, zero stress, great music, and every dream you're chasing. Thank you for being an unforgettable friend!" <br>
+                    <span class="not-italic font-bold text-gold block mt-2">— With huge birthday wishes, VIKLOL 🔥🎂</span>
+                </div>
+                <button id="close-birthday-btn" class="btn-blaze w-full py-3.5 rounded-xl font-bold text-obsidian text-sm sm:text-base shadow-lg">
+                    Celebrate & Enter Hub 🎉🔥
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- SECRET EASTER EGG MODAL: 9th Form Rengoku -->
     <div id="easter-egg-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
@@ -440,7 +665,7 @@
                     Esoteric Art: Ninth Form — Rengoku!
                 </h3>
                 <p class="text-sm text-cream/90 leading-relaxed mb-4">
-                    You discovered the hidden crest secret, <strong class="text-gold">Shrimayee</strong>! Just like Rengoku's ultimate form carves a blazing dragon into history, your friendship leaves a mark that never fades.
+                    You discovered the hidden Rengoku crest secret, <strong class="text-gold">Shrimayee</strong>! Just like Rengoku's ultimate form carves a blazing dragon into history, your friendship leaves a mark that never fades.
                 </p>
                 <div class="p-4 rounded-2xl bg-obsidian/90 border border-ember/40 text-xs sm:text-sm text-cream/90 italic mb-5">
                     "No matter where life takes us or how chaotic things get, you've always got a day-one teammate in your corner. Stay legendary, Shrimayee!" <br>
@@ -456,7 +681,100 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             /* =========================================================
-               1. WEB AUDIO API SYNTHESIZER (Flame Whoosh & UMAI Chime)
+               0. STRICT JANUARY 12TH BIRTHDAY POPUP CHECK
+               (Pops up ONLY if local date is Month = Jan (0) & Date = 12)
+            ========================================================= */
+            const now = new Date();
+            const isJan12 = (now.getMonth() === 0 && now.getDate() === 12);
+            const birthdayModal = document.getElementById('birthday-modal');
+            const closeBirthdayBtn = document.getElementById('close-birthday-btn');
+
+            if (isJan12) {
+                birthdayModal.classList.remove('hidden');
+                birthdayModal.classList.add('flex');
+                // Celebrate with a celebratory particle burst & chord after brief paint
+                setTimeout(() => {
+                    spawnBurst(window.innerWidth / 2, window.innerHeight / 3, 55);
+                }, 250);
+            }
+
+            closeBirthdayBtn.addEventListener('click', () => {
+                birthdayModal.classList.add('hidden');
+                birthdayModal.classList.remove('flex');
+                playUmaiChord();
+                spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 35);
+            });
+
+            /* =========================================================
+               1. MULTI-THEME HASHIRA SWITCHER
+            ========================================================= */
+            const themeConfigs = {
+                flame: {
+                    colors: ['#e63946', '#f77f00', '#fcbf49', '#ff9f1c'],
+                    icon: '🔥',
+                    subtitle: 'Whenever you scan this keychain, remember: <span class="text-gold font-semibold">set your heart ablaze</span> and stand tall!'
+                },
+                water: {
+                    colors: ['#0077b6', '#00b4d8', '#90e0ef', '#caf0f8'],
+                    icon: '🌊',
+                    subtitle: 'Whenever you scan this keychain, remember: <span class="text-gold font-semibold">flow calm and unstoppable like water</span>!'
+                },
+                insect: {
+                    colors: ['#9d4edd', '#c77dff', '#e0aaff', '#f3c4fb'],
+                    icon: '🦋',
+                    subtitle: 'Whenever you scan this keychain, remember: <span class="text-gold font-semibold">grace and quiet strength conquer all</span>!'
+                },
+                love: {
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3c1', '#a7c957'],
+                    icon: '🌸',
+                    subtitle: 'Whenever you scan this keychain, remember: <span class="text-gold font-semibold">your warmth and kindness make you extraordinary</span>!'
+                },
+                mist: {
+                    colors: ['#2a9d8f', '#52b788', '#95d5b2', '#b7e4c7'],
+                    icon: '☁️',
+                    subtitle: 'Whenever you scan this keychain, remember: <span class="text-gold font-semibold">clear your mind and rise above the clouds</span>!'
+                }
+            };
+
+            let activeParticleColors = themeConfigs.flame.colors;
+            const savedTheme = localStorage.getItem('shrimayee_theme') || 'flame';
+
+            function applyTheme(themeKey) {
+                const cfg = themeConfigs[themeKey] || themeConfigs.flame;
+                document.documentElement.setAttribute('data-theme', themeKey);
+                localStorage.setItem('shrimayee_theme', themeKey);
+                activeParticleColors = cfg.colors;
+                document.getElementById('directive-icon').textContent = cfg.icon;
+                document.getElementById('hero-subtitle').innerHTML = cfg.subtitle;
+
+                // Update existing ambient particle colors smoothly
+                particles.forEach(p => {
+                    p.color = activeParticleColors[Math.floor(Math.random() * activeParticleColors.length)];
+                });
+
+                // Update pill active state
+                document.querySelectorAll('.theme-pill').forEach(pill => {
+                    const isMatch = pill.getAttribute('data-set-theme') === themeKey;
+                    if (isMatch) {
+                        pill.classList.add('bg-ember/25', 'border-gold', 'text-cream');
+                        pill.classList.remove('text-cream/70', 'border-transparent');
+                    } else {
+                        pill.classList.remove('bg-ember/25', 'border-gold', 'text-cream');
+                        pill.classList.add('text-cream/70', 'border-transparent');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.theme-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const chosen = pill.getAttribute('data-set-theme');
+                    applyTheme(chosen);
+                    playSparkSound(540, 0.14);
+                });
+            });
+
+            /* =========================================================
+               2. WEB AUDIO API SYNTHESIZER (Flame Whoosh & UMAI Chime)
             ========================================================= */
             let soundEnabled = localStorage.getItem('shrimayee_sfx') !== 'off';
             let audioCtx = null;
@@ -507,9 +825,7 @@
                     gain.connect(ctx.destination);
                     osc.start();
                     osc.stop(ctx.currentTime + duration);
-                } catch (e) {
-                    // Fail silently if browser blocks audio
-                }
+                } catch (e) {}
             }
 
             function playUmaiChord() {
@@ -517,7 +833,7 @@
                 try {
                     const ctx = getAudioContext();
                     if (!ctx) return;
-                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 triumphant major chord
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
                     notes.forEach((freq, idx) => {
                         const osc = ctx.createOscillator();
                         const gain = ctx.createGain();
@@ -536,7 +852,7 @@
             }
 
             /* =========================================================
-               2. ANIMATED BACKGROUND EMBER PARTICLES (RESPONSIVE CANVAS)
+               3. ANIMATED BACKGROUND PARTICLES (THEME-AWARE CANVAS)
             ========================================================= */
             const canvas = document.getElementById('ember-canvas');
             const ctx = canvas.getContext('2d');
@@ -550,8 +866,6 @@
             window.addEventListener('resize', resizeCanvas);
             resizeCanvas();
 
-            const emberColors = ['#e63946', '#f77f00', '#fcbf49', '#ff9f1c'];
-
             class Ember {
                 constructor(x, y, isBurst = false) {
                     this.x = x !== undefined ? x : Math.random() * canvas.width;
@@ -562,7 +876,7 @@
                     this.speedX = isBurst ? ((Math.random() - 0.5) * 8) : ((Math.random() - 0.5) * 0.6);
                     this.alpha = isBurst ? 1 : (Math.random() * 0.65 + 0.25);
                     this.decay = isBurst ? (Math.random() * 0.025 + 0.015) : 0;
-                    this.color = emberColors[Math.floor(Math.random() * emberColors.length)];
+                    this.color = activeParticleColors[Math.floor(Math.random() * activeParticleColors.length)];
                     this.wobble = Math.random() * Math.PI * 2;
                 }
 
@@ -571,7 +885,7 @@
                     this.x += this.speedX + Math.sin(this.wobble) * 0.25;
                     this.y += this.speedY;
                     if (this.isBurst) {
-                        this.speedY += 0.14; // subtle gravity for burst sparks
+                        this.speedY += 0.14;
                         this.alpha -= this.decay;
                     } else if (this.y < -15) {
                         this.y = canvas.height + 15;
@@ -593,13 +907,15 @@
                 }
             }
 
-            // Initialize ambient embers based on screen width
             const emberCount = Math.min(45, Math.floor(window.innerWidth / 12));
             for (let i = 0; i < emberCount; i++) {
                 const e = new Ember();
                 e.y = Math.random() * canvas.height;
                 particles.push(e);
             }
+
+            // Apply saved theme now that particles exist
+            applyTheme(savedTheme);
 
             function spawnBurst(x, y, count = 18) {
                 for (let i = 0; i < count; i++) {
@@ -623,17 +939,150 @@
             animateEmbers();
 
             /* =========================================================
-               3. KEYCHAIN VISIT STREAK & CORPS RANK PROGRESSION
+               4. OUR FAVOURITE SONGS PLAYLIST (PERSISTENT + LAUNCHERS)
+            ========================================================= */
+            const defaultPlaylist = [
+                {
+                    title: "Homura (炎)",
+                    artist: "LiSA • Demon Slayer: Mugen Train",
+                    vibe: "Flame Hashira Anthem",
+                    note: "Every time this chorus hits, remember you carry an unbreakable fire inside you, Shrimayee."
+                },
+                {
+                    title: "Gurenge (紅蓮華)",
+                    artist: "LiSA • Demon Slayer OP 1",
+                    vibe: "Instant Hype Boost",
+                    note: "For mornings when you need pure main-character energy before stepping out the door."
+                },
+                {
+                    title: "Akeboshi (明け星)",
+                    artist: "LiSA • Mugen Train Arc",
+                    vibe: "Dawn & Determination",
+                    note: "No matter how long the night feels, dawn always follows."
+                },
+                {
+                    title: "Zankyosanka (残響散歌)",
+                    artist: "Aimer • Entertainment District",
+                    vibe: "Unstoppable Confidence",
+                    note: "Turn the volume up and own every single room you walk into!"
+                },
+                {
+                    title: "Kamado Tanjiro no Uta",
+                    artist: "Go Shiina feat. Nami Nakagawa",
+                    vibe: "Warmth & Resilience",
+                    note: "A gentle reminder of how far you've already come and how proud VIKLOL is of you."
+                }
+            ];
+
+            const playlistKey = 'shrimayee_custom_playlist_v1';
+            let playlist = [];
+            try {
+                const stored = JSON.parse(localStorage.getItem(playlistKey));
+                playlist = Array.isArray(stored) && stored.length > 0 ? stored : [...defaultPlaylist];
+            } catch (e) {
+                playlist = [...defaultPlaylist];
+            }
+
+            let activeSongIdx = 0;
+
+            function selectSong(idx) {
+                activeSongIdx = idx;
+                const song = playlist[idx];
+                if (!song) return;
+
+                document.getElementById('active-song-vibe').textContent = song.vibe || 'Our Vibe';
+                document.getElementById('active-song-title').textContent = song.title;
+                document.getElementById('active-song-artist').textContent = song.artist || 'Added to Our Playlist';
+                document.getElementById('active-song-note').textContent = `"${song.note || 'One of our go-to tracks!'}"`;
+                document.getElementById('now-playing-badge').textContent = `Track ${idx + 1} of ${playlist.length}`;
+
+                const query = encodeURIComponent(`${song.title} ${song.artist || ''}`.trim());
+                document.getElementById('spotify-link').href = `https://open.spotify.com/search/${query}`;
+                document.getElementById('youtube-link').href = `https://www.youtube.com/results?search_query=${query}`;
+
+                renderPlaylist();
+            }
+
+            function renderPlaylist() {
+                const container = document.getElementById('playlist-tracks');
+                container.innerHTML = playlist.map((song, idx) => {
+                    const isSelected = idx === activeSongIdx;
+                    return `
+                        <div data-song-idx="${idx}" class="song-row flex items-center justify-between gap-2.5 p-3 rounded-xl border cursor-pointer transition ${isSelected ? 'bg-ember/20 border-gold text-cream' : 'bg-obsidian/70 border-flame/20 text-cream/80 hover:border-flame/50'}">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-xs font-black w-5 text-center ${isSelected ? 'text-gold' : 'text-cream/45'}">${isSelected ? '▶' : idx + 1}</span>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-bold truncate">${escapeHtml(song.title)}</div>
+                                    <div class="text-[11px] text-cream/55 truncate">${escapeHtml(song.artist || 'Custom Track')}</div>
+                                </div>
+                            </div>
+                            ${song.custom ? `<button data-del-song="${idx}" title="Remove song" class="text-cream/40 hover:text-ember px-2 py-1 text-xs">✕</button>` : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/10 text-gold shrink-0">${escapeHtml(song.vibe || 'Vibe')}</span>`}
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.song-row').forEach(row => {
+                    row.addEventListener('click', (e) => {
+                        if (e.target.hasAttribute('data-del-song')) return;
+                        const idx = parseInt(row.getAttribute('data-song-idx'), 10);
+                        selectSong(idx);
+                        playSparkSound(560, 0.14);
+                    });
+                });
+
+                container.querySelectorAll('[data-del-song]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const delIdx = parseInt(btn.getAttribute('data-del-song'), 10);
+                        playlist.splice(delIdx, 1);
+                        localStorage.setItem(playlistKey, JSON.stringify(playlist));
+                        if (activeSongIdx >= playlist.length) activeSongIdx = 0;
+                        selectSong(activeSongIdx);
+                    });
+                });
+            }
+
+            document.getElementById('add-song-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('song-title-input');
+                const raw = input.value.trim();
+                if (!raw) return;
+
+                let title = raw;
+                let artist = "Added by Shrimayee";
+                if (raw.includes('-')) {
+                    const parts = raw.split('-');
+                    title = parts[0].trim();
+                    artist = parts.slice(1).join('-').trim();
+                }
+
+                playlist.push({
+                    title,
+                    artist,
+                    vibe: "Our Favourite",
+                    note: "Saved straight into our keychain playlist!",
+                    custom: true
+                });
+                localStorage.setItem(playlistKey, JSON.stringify(playlist));
+                input.value = '';
+                selectSong(playlist.length - 1);
+                playUmaiChord();
+            });
+
+            selectSong(0);
+
+            /* =========================================================
+               5. KEYCHAIN VISIT STREAK & CORPS RANK PROGRESSION
             ========================================================= */
             const visitKey = 'shrimayee_keychain_visits';
             let visits = parseInt(localStorage.getItem(visitKey) || '0', 10) + 1;
             localStorage.setItem(visitKey, visits.toString());
 
             const ranks = [
-                { min: 1, title: 'Mizunoto (New Spark)', next: 3, desc: 'Your journey with the Flame Hashira begins!' },
+                { min: 1, title: 'Mizunoto (New Spark)', next: 3, desc: 'Your journey with the Hashira begins!' },
                 { min: 3, title: 'Tsuchinoto (Rising Ember)', next: 7, desc: 'Your spirit grows steadier every time you scan!' },
                 { min: 7, title: 'Kinoe (Blazing Vanguard)', next: 15, desc: 'One step away from Hashira mastery, Shrimayee!' },
-                { min: 15, title: 'Flame Hashira Apprentice', next: 30, desc: 'Your heart burns with unstoppable determination!' },
+                { min: 15, title: 'Hashira Apprentice', next: 30, desc: 'Your heart burns with unstoppable determination!' },
                 { min: 30, title: 'Eternal Flame Hashira 🔥', next: 30, desc: 'MAX RANK! Kyojuro Rengoku himself salutes your spirit!' }
             ];
 
@@ -657,7 +1106,7 @@
             renderRank();
 
             /* =========================================================
-               4. DAILY "SET YOUR HEART ABLAZE" PEP TALK GENERATOR
+               6. DAILY PEP TALK GENERATOR
             ========================================================= */
             const pepTalks = [
                 {
@@ -699,36 +1148,13 @@
                 {
                     quote: "Laugh loudly, dream boldly, and never dim your fire to fit into a small box! The world needs your full brightness, Shrimayee!",
                     note: "VIKLOL's note: Stay unapologetically you."
-                },
-                {
-                    quote: "Every master was once a beginner who refused to extinguish their spark! Keep sharpening your blade!",
-                    note: "VIKLOL's note: You're leveling up even when you don't notice it."
-                },
-                {
-                    quote: "When the night feels darkest, remember that flames shine brightest in the dark! You are your own beacon, Shrimayee!",
-                    note: "VIKLOL's note: Text me anytime if you need backup!"
-                },
-                {
-                    quote: "Protect the joy in your heart with the fierceness of a Hashira! Nothing is allowed to steal your peace today!",
-                    note: "VIKLOL's note: Good vibes only today, Shrimayee."
-                },
-                {
-                    quote: "Small steps taken with massive heart will take you further than giant leaps taken with hesitation! Let's go, Shrimayee!",
-                    note: "VIKLOL's note: Progress > perfection."
-                },
-                {
-                    quote: "You carry a loyalty and warmth that even the Flame Hashira himself would admire! Never forget your own worth!",
-                    note: "VIKLOL's note: Best friend status: undisputed."
                 }
             ];
 
-            // Pick initial quote deterministically from today's date so it changes daily
-            const today = new Date();
-            const daySeed = today.getFullYear() * 1000 + (today.getMonth() + 1) * 40 + today.getDate();
+            const daySeed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 40 + now.getDate();
             let currentQuoteIndex = daySeed % pepTalks.length;
 
-            // Format today's date nicely
-            document.getElementById('daily-date-badge').textContent = today.toLocaleDateString('en-US', {
+            document.getElementById('daily-date-badge').textContent = now.toLocaleDateString('en-US', {
                 month: 'short',
                 day: 'numeric'
             });
@@ -754,7 +1180,7 @@
             });
 
             /* =========================================================
-               5. MOOD SWITCHER ("What does your spirit need right now?")
+               7. MOOD SWITCHER
             ========================================================= */
             const moodData = {
                 motivation: {
@@ -794,7 +1220,6 @@
                     const data = moodData[key];
                     if (!data) return;
 
-                    // Update active button styles
                     moodButtons.forEach(b => {
                         b.classList.remove('bg-ember/20', 'border-gold', 'text-cream', 'shadow-md');
                         b.classList.add('bg-obsidian/70', 'border-flame/25', 'text-cream/80');
@@ -802,7 +1227,6 @@
                     btn.classList.remove('bg-obsidian/70', 'border-flame/25', 'text-cream/80');
                     btn.classList.add('bg-ember/20', 'border-gold', 'text-cream', 'shadow-md');
 
-                    // Update mood card content
                     document.getElementById('mood-badge').textContent = data.badge;
                     document.getElementById('mood-vibe-tag').textContent = data.vibe;
                     document.getElementById('mood-message').textContent = data.message;
@@ -814,7 +1238,7 @@
             });
 
             /* =========================================================
-               6. INTERACTIVE "UMAI!" BENTO & REACTION COUNTER
+               8. INTERACTIVE "UMAI!" BENTO COUNTER
             ========================================================= */
             const umaiKey = 'shrimayee_umai_total';
             let umaiCount = parseInt(localStorage.getItem(umaiKey) || '0', 10);
@@ -846,14 +1270,12 @@
                 updateUmaiUI();
                 playUmaiChord();
 
-                // Determine coordinates for spark burst & floating popup
                 const rect = umaiBtn.getBoundingClientRect();
                 const centerX = e.clientX || (rect.left + rect.width / 2);
                 const centerY = e.clientY || (rect.top + rect.height / 2);
 
                 spawnBurst(centerX, centerY, 22);
 
-                // Create floating UMAI text
                 const popup = document.createElement('div');
                 popup.className = 'umai-popup text-xl sm:text-2xl text-gold';
                 popup.textContent = umaiPhrases[Math.floor(Math.random() * umaiPhrases.length)];
@@ -868,7 +1290,7 @@
             });
 
             /* =========================================================
-               7. "NOTES FROM VIKLOL" CAPSULE & SHRIMAYEE'S MEMORY LOG
+               9. "NOTES FROM VIKLOL" CAPSULE & SHRIMAYEE'S MEMORY LOG
             ========================================================= */
             const viklolNotes = [
                 {
@@ -987,7 +1409,7 @@
             renderMemories();
 
             /* =========================================================
-               8. HIDDEN EASTER EGG (Tap Flame Crest 5 Times)
+               10. HIDDEN EASTER EGG (Tap Rengoku Crest 5 Times)
             ========================================================= */
             let crestTaps = 0;
             let crestResetTimer = null;
@@ -996,7 +1418,7 @@
             const easterModal = document.getElementById('easter-egg-modal');
             const closeEasterBtn = document.getElementById('close-easter-egg');
 
-            crestBtn.addEventListener('click', (e) => {
+            crestBtn.addEventListener('click', () => {
                 crestTaps += 1;
                 clearTimeout(crestResetTimer);
 
@@ -1006,11 +1428,11 @@
 
                 if (crestTaps < 5) {
                     const remaining = 5 - crestTaps;
-                    crestHint.textContent = `Flame rising... ${remaining} more tap${remaining > 1 ? 's' : ''}!`;
+                    crestHint.textContent = `Spirit rising... ${remaining} more tap${remaining > 1 ? 's' : ''}!`;
                     crestHint.classList.add('text-gold');
                     crestResetTimer = setTimeout(() => {
                         crestTaps = 0;
-                        crestHint.textContent = 'Tap crest to stoke the flame';
+                        crestHint.textContent = "Tap Rengoku's crest to stoke the spirit";
                         crestHint.classList.remove('text-gold');
                     }, 3000);
                 } else {
